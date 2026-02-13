@@ -3,6 +3,10 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Gradients } from '@/constants/Colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import FoodCostComparator from '@/components/savings/FoodCostComparator';
+import BudgetMealPlanner from '@/components/savings/BudgetMealPlanner';
+import AISavingsTips from '@/components/savings/AISavingsTips';
+import SavingsProgressTracker from '@/components/savings/SavingsProgressTracker';
 
 export default function SavingsScreen() {
   const insets = useSafeAreaInsets();
@@ -19,18 +23,19 @@ export default function SavingsScreen() {
           style={styles.scrollView}
           contentContainerStyle={[
             styles.scrollContent,
-            { paddingTop: insets.top + 20 },
+            { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 100 },
           ]}
+          showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.title}>Daily Savings</Text>
-          <Text style={styles.subtitle}>Build wealth consistently, one day at a time</Text>
-
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Your Savings Journey</Text>
-            <Text style={styles.cardDescription}>
-              Start your daily savings habit and watch your wealth grow steadily over time.
-            </Text>
+          <View style={styles.headerSection}>
+            <Text style={styles.title}>Daily Savings</Text>
+            <Text style={styles.subtitle}>Build wealth consistently, one day at a time</Text>
           </View>
+
+          <SavingsProgressTracker />
+          <FoodCostComparator />
+          <BudgetMealPlanner />
+          <AISavingsTips />
         </ScrollView>
       </LinearGradient>
     </View>
@@ -49,38 +54,21 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 30,
+  },
+  headerSection: {
+    marginBottom: 24,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '600',
+    fontSize: 32,
+    fontWeight: '700',
     color: Colors.charcoal,
     marginBottom: 8,
+    fontFamily: 'System',
+    letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.warmGray,
-    marginBottom: 30,
-  },
-  card: {
-    backgroundColor: Colors.white,
-    borderRadius: 16,
-    padding: 20,
-    shadowColor: Colors.charcoal,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: Colors.charcoal,
-    marginBottom: 10,
-  },
-  cardDescription: {
-    fontSize: 14,
-    color: Colors.warmGray,
-    lineHeight: 20,
+    lineHeight: 22,
   },
 });

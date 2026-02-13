@@ -1,15 +1,18 @@
-import { Text, View } from "react-native";
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import { Redirect } from 'expo-router';
+import SplashScreen from '@/components/SplashScreen';
 
 export default function Index() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  if (!showSplash) {
+    return <Redirect href="/(tabs)" />;
+  }
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Start editing</Text>
+    <View style={{ flex: 1 }}>
+      <SplashScreen onFinish={() => setShowSplash(false)} />
     </View>
   );
 }
